@@ -27,21 +27,40 @@ La cuota gratuita es de **10 000 unidades al día** y se renueva a medianoche, h
 | Buscar videos (`search.list`) | 100 |
 | Página de 100 comentarios (`commentThreads.list`) | 1 |
 
-La corrida por defecto (18 búsquedas × 5 videos × hasta 150 comentarios) gasta **unas 2 000 unidades** y trae miles de comentarios. Si se acaba la cuota, el script lo dice y lo descargado hasta ese momento no se pierde (se acumula entre corridas).
+La corrida por defecto (37 búsquedas en 11 regiones × 4 videos × hasta 150 comentarios) gasta **unas 4 000 unidades** y trae miles de comentarios. Si se acaba la cuota, el script lo dice y lo descargado hasta ese momento no se pierde (se acumula entre corridas).
 
-## 3. Descargar
+## 3. Descargar (toda LATAM)
 
 ```bash
-python -m ofensivo.youtube                                   # temas mexicanos predeterminados
-python -m ofensivo.youtube --consultas "roast mexicano" "pelea prepa" --videos 8
-python -m ofensivo.youtube --video-ids ID1 ID2               # videos concretos
+python -m ofensivo.youtube                                      # las 11 regiones
+python -m ofensivo.youtube --paises AR CL --videos 6            # solo algunas
+python -m ofensivo.youtube --paises CL --terminos "weón" "culiao"   # solo comentarios con esas palabras
+python -m ofensivo.youtube --consultas "roast peruano" --paises PE  # búsquedas propias
+python -m ofensivo.youtube --video-ids ID1 ID2                  # videos concretos
 ```
 
-- **Qué guarda:** solo el **texto** del comentario y de sus respuestas (ahí suele estar la pelea), el id del video y la búsqueda. **No guarda nombres ni IDs de usuario.**
-- **Anonimización:** las `@menciones` se cambian a `@usuario` y los links a `url`. Se quitan duplicados y comentarios muy cortos o muy largos.
-- **Dónde queda:** en `data/privado/youtube_crudo.csv`. `data/privado/` **no se sube a git**; en Colab es un enlace a tu Drive.
+| Código | Región de YouTube | Búsquedas de ejemplo |
+|---|---|---|
+| MX | México | roasts, clásico América-Chivas, standup, freestyle |
+| AR | Argentina | Boca-River, Gran Hermano, streamers, freestyle |
+| CO | Colombia | humor "parce", Nacional-Millonarios, realities |
+| CL | Chile | humor "weón", Colo-Colo vs. U de Chile, freestyle |
+| PE | Perú | humor "causa", Alianza-Universitario, *Esto es guerra* |
+| VE | Venezuela | humor "chamo", reacciones |
+| EC | Ecuador | humor "ñaño", Barcelona-Emelec |
+| CA | Centroamérica (búsqueda en GT) | humor chapín, catracho, guanaco |
+| CARIBE | Caribe (búsqueda en DO) | humor dominicano, puertorriqueño, cubano |
+| UY | Uruguay | humor "bo", Peñarol-Nacional |
+| BO_PY | Bolivia y Paraguay | humor boliviano y paraguayo |
 
-Las búsquedas predeterminadas (roasts, futbol, gameplays, outfit checks, rap battles, vlogs de CDMX…) están en `CONSULTAS` dentro de `src/ofensivo/youtube.py`. Elegimos temas donde hay **tanto** insultos como groserías amistosas, para que el dataset tenga negativos difíciles.
+Las búsquedas están en `PAISES`, dentro de `src/ofensivo/youtube.py`; agreguen las suyas. Se eligieron temas donde hay **tanto** insultos como groserías amistosas, para que el dataset tenga negativos difíciles de cada país.
+
+- **`--terminos`** usa el filtro de búsqueda de comentarios de la propia API (`searchTerms`): trae solo los hilos que contienen esas palabras. Sirve para juntar ejemplos reales de un modismo o insulto concreto, en uso ofensivo **y** en uso inofensivo.
+- **Qué se guarda:** solo el **texto** del comentario y de sus respuestas, el id del video, la búsqueda y el país. **No** se guardan nombres ni IDs de usuario; las `@menciones` pasan a `@usuario` y los links a `url`.
+- **Solo LATAM:** los comentarios con español de España (que también aparecen en videos latinos) se descartan al descargar.
+- **Dónde quedan:** en `data/privado/youtube_crudo.csv`, que **no se sube a git**. En Colab vive en tu Drive.
+
+**¿Y Twitter/X o Reddit?** No se usan. X cobra por su API, y hacer scraping viola sus términos; Reddit cerró su API a nuevos usuarios en 2025 y la aprobación es casi siempre negada. Los clones de GitHub que se saltan esas restricciones violan los términos de esas plataformas y exponen a bloqueos o demandas. YouTube tiene API oficial y gratuita, con comentarios de toda LATAM.
 
 ## 4. Elegir qué etiquetar (aprendizaje activo)
 
@@ -82,7 +101,7 @@ python -m ofensivo.train --modelo mlp \
 
 Repite el ciclo (descargar → seleccionar → etiquetar → reentrenar) 2 o 3 veces. Cada ronda el modelo duda de cosas distintas.
 
-**Solo LATAM:** los comentarios con rasgos de español de España (vosotros, «guay», «gilipollas»…) se descartan solos al entrenar (`src/ofensivo/variante.py`). Las búsquedas predeterminadas ya están en temas mexicanos, con `regionCode=MX`.
+**Solo LATAM:** los comentarios con rasgos de español de España (vosotros, «guay», «gilipollas»…) se descartan solos al entrenar (`src/ofensivo/variante.py`). Las búsquedas usan la región de cada país (`regionCode`) y temas locales.
 
 ## Privacidad y términos
 

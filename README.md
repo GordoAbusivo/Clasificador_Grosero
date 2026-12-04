@@ -1,6 +1,6 @@
 # Clasificador_Grosero
 
-Clasificador de mensajes **ofensivos / no ofensivos** en **español latinoamericano** (México): groserías dirigidas, clasismo, racismo, exclusión, sarcasmo, burlas de apariencia y amenazas, incluso escritas con **símbolos, emojis, leetspeak, letras separadas, abreviaturas o arte ASCII**. Las groserías sin víctima ("qué chingón quedó tu proyecto") y la autocrítica ("soy un pendejo, olvidé mis llaves") **no** cuentan como ofensivas.
+Clasificador de mensajes **ofensivos / no ofensivos** en **español latinoamericano**: groserías dirigidas, clasismo, racismo, exclusión, sarcasmo, burlas de apariencia y amenazas, incluso escritas con **símbolos, emojis, leetspeak, letras separadas, abreviaturas o arte ASCII**. Las groserías sin víctima ("qué chingón quedó tu proyecto") y la autocrítica ("soy un pendejo, olvidé mis llaves") **no** cuentan como ofensivas.
 
 **Restricciones de la práctica:** solo una **red neuronal sencilla entrenada desde cero** y solo **español latinoamericano** (cero español de España). Proyecto de Machine Learning, ESCOM-IPN.
 
@@ -57,7 +57,7 @@ Sesgo por términos de identidad: 19/20 · Casos especiales (símbolos, emojis�
 **Solo LATAM:** `src/ofensivo/variante.py` detecta rasgos inequívocos de España (vosotros, «guay», «gilipollas», «chaval»…). Se aplica al cargar cualquier dataset, y el validador lo marca como error. Licencias y limitaciones: [`docs/datasets.md`](docs/datasets.md).
 
 ### Mejorarlo con datos reales de YouTube
-Descarga comentarios con la **API oficial de YouTube**, elige los que el modelo no sabe clasificar (**aprendizaje activo**) y abre una **interfaz con botones para etiquetarlos**: [`docs/youtube.md`](docs/youtube.md).
+Descarga comentarios de **11 regiones de LATAM** con la **API oficial de YouTube** (también solo los que contengan ciertas palabras o modismos), elige los que el modelo no sabe clasificar (**aprendizaje activo**) y abre una **interfaz con botones para etiquetarlos**: [`docs/youtube.md`](docs/youtube.md).
 
 ## Estructura
 

@@ -49,13 +49,13 @@ def test_recolectar_pagina_anonimiza_y_acumula(monkeypatch, tmp_path):
         "v2": None,  # comentarios desactivados: se omite sin fallar
     })
     salida = tmp_path / "crudo.csv"
-    df = youtube.recolectar("CLAVE", consultas=["q"], por_video=100, salida=salida)
+    df = youtube.recolectar("CLAVE", consultas=["q"], por_video=100, salida=salida, paises=["MX"])
     assert "@usuario eres un pendejo" in set(df.texto)
     assert not df.texto.str.contains("juan|https", regex=True).any()
     assert "buen video (resp)" in set(df.texto)  # trae respuestas y segunda página
-    assert set(df.columns) == {"texto", "video_id", "consulta"}
+    assert set(df.columns) == {"texto", "video_id", "consulta", "pais"} and set(df.pais) == {"MX"}
     n = len(df)
-    youtube.recolectar("CLAVE", consultas=["q"], por_video=100, salida=salida)
+    youtube.recolectar("CLAVE", consultas=["q"], por_video=100, salida=salida, paises=["MX"])
     assert len(pd.read_csv(salida)) == n  # acumula sin duplicar
 
 
@@ -99,3 +99,18 @@ def test_sesion_etiquetar_dudoso_y_deshacer(tmp_path):
     assert et.etiqueta.tolist() == [1, 0, 0] and set(et.fuente) == {"youtube"}
     assert len(pd.read_csv(tmp_path / "dud.csv")) == 0
     assert "3 / 3" in s.progreso()
+
+
+def test_paises_terminos_y_filtro_latam(monkeypatch, tmp_path):
+    llamadas = _api_falsa(monkeypatch, {"v1": ["sois unos gilipollas", "qué weón más bacán", "ya po, cállate", "ok"]})
+    df = youtube.recolectar("CLAVE", por_video=100, salida=tmp_path / "c.csv", paises=["CL"], terminos=["weón"])
+    busquedas = [u for u in llamadas if "/search?" in u]
+    assert len(busquedas) == len(youtube.PAISES["CL"][1]) and all("regionCode=CL" in u for u in busquedas)
+    assert any("searchTerms=we%C3%B3n" in u for u in llamadas if "commentThreads" in u)
+    assert "sois unos gilipollas" not in set(df.texto)          # español de España descartado
+    assert "qué weón más bacán" in set(df.texto) and set(df.pais) == {"CL"}
+
+
+def test_pais_desconocido():
+    with pytest.raises(youtube.ErrorAPI, match="desconocidos"):
+        youtube.recolectar("CLAVE", paises=["XX"])

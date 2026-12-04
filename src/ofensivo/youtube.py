@@ -1,18 +1,20 @@
-"""Colector de comentarios de YouTube con la API oficial (YouTube Data API v3).
+"""Colector de comentarios de YouTube con la API oficial (YouTube Data API v3), de toda LATAM.
 
 Necesitas una API key gratuita (ver docs/youtube.md):
 
     export YOUTUBE_API_KEY="tu_llave"            # Colab: os.environ["YOUTUBE_API_KEY"] = "..."
-    python -m ofensivo.youtube --por-video 150
-    python -m ofensivo.youtube --consultas "roast mexicano" "pelea en la prepa" --videos 5
+    python -m ofensivo.youtube                                    # todos los países (≈6 000 unidades)
+    python -m ofensivo.youtube --paises MX AR CO --videos 4       # solo algunos países
+    python -m ofensivo.youtube --paises CL --terminos "weón" "culiao"   # solo comentarios con esas palabras
+    python -m ofensivo.youtube --consultas "roast peruano" --paises PE  # búsquedas propias
     python -m ofensivo.youtube --video-ids dQw4w9WgXcQ
 
-Guarda data/privado/youtube_crudo.csv (columnas: texto, video_id, consulta).
+Guarda data/privado/youtube_crudo.csv (columnas: texto, video_id, consulta, pais).
 NO guarda nombres de usuario ni IDs de autor, y data/privado/ no se sube a git:
 los comentarios son de personas reales y las políticas de YouTube limitan su redistribución.
 
-Cuota gratuita: 10 000 unidades al día. Una búsqueda cuesta 100 y cada página de
-100 comentarios cuesta 1, así que ~20 búsquedas con 5 videos dan miles de comentarios.
+Cuota gratuita: 10 000 unidades al día. Una búsqueda cuesta 100 y cada página de hasta
+100 comentarios cuesta 1. La corrida completa (11 países × 4 búsquedas) gasta ≈4 500 + comentarios.
 """
 from __future__ import annotations
 
@@ -34,15 +36,28 @@ API = "https://www.googleapis.com/youtube/v3"
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA = RAIZ / "data" / "privado" / "youtube_crudo.csv"
 
-# Temas mexicanos donde abundan tanto insultos como groserías inofensivas.
-CONSULTAS = [
-    "roast yourself méxico", "reacción clásico américa chivas", "pelea en la prepa méxico",
-    "influencer polémica méxico", "broma pesada méxico", "debate jóvenes méxico",
-    "vlog CDMX metro", "gameplay free fire en español méxico", "fortnite partida méxico",
-    "exposición escolar fail", "concurso de talentos méxico", "outfit check méxico",
-    "transformación glow up méxico", "standup comedy mexicano", "rap battle méxico freestyle",
-    "carne asada con amigos vlog", "reto de comida méxico", "primer día de clases secundaria",
-]
+# Por país: código de región de YouTube + búsquedas donde abundan TANTO insultos COMO groserías inofensivas
+# (roasts, futbol, streamers, realities, peleas, humor). La jerga local en las búsquedas ayuda a que
+# aparezcan videos y comentarios de ese país.
+PAISES = {
+    "MX": ("MX", ["roast yourself méxico", "reacción clásico américa chivas", "pelea en la prepa méxico",
+                  "standup comedy mexicano", "rap battle freestyle méxico"]),
+    "AR": ("AR", ["boca river picante reacción", "gran hermano argentina pelea", "stream argentino polémica",
+                  "freestyle argentina batalla"]),
+    "CO": ("CO", ["humor colombiano parce", "nacional millonarios hinchas", "influencer colombiano polémica",
+                  "reality colombia pelea"]),
+    "CL": ("CL", ["humor chileno weón", "colo colo u de chile hinchas", "streamer chileno polémica",
+                  "batalla freestyle chile"]),
+    "PE": ("PE", ["humor peruano causa", "alianza lima universitario barras", "esto es guerra pelea",
+                  "influencer peruano polémica"]),
+    "VE": ("VE", ["humor venezolano chamo", "venezolanos reaccionan", "influencer venezolano polémica"]),
+    "EC": ("EC", ["humor ecuatoriano ñaño", "barcelona emelec hinchas", "influencer ecuatoriano polémica"]),
+    "CA": ("GT", ["humor guatemalteco chapín", "humor hondureño catracho", "humor salvadoreño guanaco"]),
+    "CARIBE": ("DO", ["humor dominicano tíguere", "humor puertorriqueño", "humor cubano"]),
+    "UY": ("UY", ["humor uruguayo bo", "peñarol nacional hinchas"]),
+    "BO_PY": ("BO", ["humor boliviano", "humor paraguayo"]),
+}
+CONSULTAS = [q for _, qs in PAISES.values() for q in qs]
 
 
 class ErrorAPI(RuntimeError):
@@ -78,17 +93,21 @@ def _llamar(recurso: str, clave: str, **params) -> dict:
     return {"items": []}
 
 
-def buscar_videos(clave: str, consulta: str, n: int) -> list[str]:
+def buscar_videos(clave: str, consulta: str, n: int, region: str = "MX") -> list[str]:
     datos = _llamar("search", clave, part="id", q=consulta, type="video", maxResults=min(n, 50),
-                    regionCode="MX", relevanceLanguage="es", safeSearch="none", order="relevance")
+                    regionCode=region, relevanceLanguage="es", safeSearch="none", order="relevance")
     return [it["id"]["videoId"] for it in datos.get("items", []) if it.get("id", {}).get("videoId")]
 
 
-def comentarios(clave: str, video_id: str, maximo: int, respuestas: bool = True) -> list[str]:
+def comentarios(clave: str, video_id: str, maximo: int, respuestas: bool = True,
+                terminos: list[str] | None = None) -> list[str]:
+    """Comentarios y respuestas de un video. Con `terminos`, la API devuelve solo los hilos que los contienen."""
     textos, token = [], None
     while len(textos) < maximo:
         params = dict(part="snippet,replies" if respuestas else "snippet", videoId=video_id,
                       maxResults=100, textFormat="plainText", order="relevance")
+        if terminos:
+            params["searchTerms"] = " ".join(terminos)
         if token:
             params["pageToken"] = token
         datos = _llamar("commentThreads", clave, **params)
@@ -124,46 +143,63 @@ def filtrar(df: pd.DataFrame, min_car: int = 3, max_car: int = 300) -> pd.DataFr
     return df.drop_duplicates("texto").reset_index(drop=True)
 
 
-def recolectar(clave: str, consultas=None, video_ids=None, videos_por_consulta: int = 5,
-               por_video: int = 150, salida: Path = SALIDA) -> pd.DataFrame:
-    filas = []
-    objetivos = [(v, "manual") for v in (video_ids or [])]
-    for q in ([] if video_ids else (consultas or CONSULTAS)):
-        ids = buscar_videos(clave, q, videos_por_consulta)
-        print(f"'{q}': {len(ids)} videos", flush=True)
-        objetivos += [(v, q) for v in ids]
-    vistos = set()
-    for i, (vid, q) in enumerate(objetivos, 1):
+def recolectar(clave: str, consultas=None, video_ids=None, videos_por_consulta: int = 4,
+               por_video: int = 150, salida: Path = SALIDA, paises=None, terminos=None) -> pd.DataFrame:
+    paises = [p.upper() for p in (paises or PAISES)]
+    desconocidos = [p for p in paises if p not in PAISES]
+    if desconocidos:
+        raise ErrorAPI(f"Países desconocidos: {desconocidos}. Opciones: {', '.join(PAISES)}")
+    objetivos = [(v, "manual", paises[0] if len(paises) == 1 else "") for v in (video_ids or [])]
+    if not video_ids:
+        for pais in paises:
+            region, qs = PAISES[pais]
+            for q in (consultas or qs):
+                ids = buscar_videos(clave, q, videos_por_consulta, region)
+                print(f"[{pais}] '{q}': {len(ids)} videos", flush=True)
+                objetivos += [(v, q, pais) for v in ids]
+    filas, vistos = [], set()
+    for i, (vid, q, pais) in enumerate(objetivos, 1):
         if vid in vistos:
             continue
         vistos.add(vid)
-        textos = comentarios(clave, vid, por_video)
-        filas += [{"texto": t, "video_id": vid, "consulta": q} for t in textos]
+        textos = comentarios(clave, vid, por_video, terminos=terminos)
+        filas += [{"texto": t, "video_id": vid, "consulta": q, "pais": pais} for t in textos]
         print(f"  [{i}/{len(objetivos)}] {vid}: {len(textos)} comentarios", flush=True)
-    nuevo = pd.DataFrame(filas, columns=["texto", "video_id", "consulta"])
+    nuevo = pd.DataFrame(filas, columns=["texto", "video_id", "consulta", "pais"])
     salida = Path(salida)
     salida.parent.mkdir(parents=True, exist_ok=True)
     if salida.exists():  # acumula entre corridas
         nuevo = pd.concat([pd.read_csv(salida), nuevo], ignore_index=True)
     df = filtrar(nuevo)
+    from .variante import es_peninsular
+
+    esp = df["texto"].map(es_peninsular)
+    if esp.any():  # solo LATAM: en videos latinos también comenta gente de España
+        print(f"Filtro LATAM: {int(esp.sum())} comentarios con español de España descartados")
+        df = df[~esp].reset_index(drop=True)
     df.to_csv(salida, index=False)
-    print(f"Total: {len(df)} comentarios únicos en {salida.relative_to(RAIZ) if salida.is_relative_to(RAIZ) else salida}")
+    destino = salida.relative_to(RAIZ) if salida.is_relative_to(RAIZ) else salida
+    print(f"Total: {len(df)} comentarios únicos en {destino}")
+    if "pais" in df and df["pais"].notna().any():
+        print("Por país:", df["pais"].fillna("?").value_counts().to_dict())
     return df
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--clave", default=os.environ.get("YOUTUBE_API_KEY"), help="o variable YOUTUBE_API_KEY")
-    p.add_argument("--consultas", nargs="*", default=None, help="búsquedas (por defecto, una lista de temas mexicanos)")
+    p.add_argument("--paises", nargs="*", default=None, help=f"por defecto todos: {' '.join(PAISES)}")
+    p.add_argument("--consultas", nargs="*", default=None, help="búsquedas propias (por defecto, las de cada país)")
+    p.add_argument("--terminos", nargs="*", default=None, help="solo comentarios que contengan estas palabras")
     p.add_argument("--video-ids", nargs="*", default=None, help="IDs de videos concretos (en lugar de buscar)")
-    p.add_argument("--videos", type=int, default=5, help="videos por búsqueda")
+    p.add_argument("--videos", type=int, default=4, help="videos por búsqueda")
     p.add_argument("--por-video", type=int, default=150, help="máximo de comentarios por video")
     p.add_argument("--salida", default=str(SALIDA))
     a = p.parse_args()
     if not a.clave:
         sys.exit("Falta la API key: export YOUTUBE_API_KEY=... (ver docs/youtube.md)")
     try:
-        recolectar(a.clave, a.consultas, a.video_ids, a.videos, a.por_video, Path(a.salida))
+        recolectar(a.clave, a.consultas, a.video_ids, a.videos, a.por_video, Path(a.salida), a.paises, a.terminos)
     except ErrorAPI as e:
         sys.exit(f"Error: {e}")
 

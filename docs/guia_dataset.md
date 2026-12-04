@@ -4,7 +4,7 @@ El profesor pidió español de México y sugirió crear el dataset propio. La ca
 
 ## 0. Variante: solo español latinoamericano
 
-Requisito de la práctica: **cero español de España**. Escriban como se escribe en México/LATAM (ustedes, no vosotros; "chido", no "guay"). El validador marca ❌ cualquier texto con rasgos peninsulares, y al entrenar se eliminan automáticamente de todas las fuentes (`src/ofensivo/variante.py`). En MEX-A3T eso quitó 14 de 6 159 tuits.
+Requisito de la práctica: **cero español de España**, pero **sí de toda LATAM**. Escriban como se escribe en México, Argentina, Colombia, Chile, Perú, Venezuela, Centroamérica, el Caribe… (ustedes, no vosotros; "chido", "bacán" o "chévere", no "guay"). El validador marca ❌ cualquier texto con rasgos peninsulares, y al entrenar se eliminan automáticamente de todas las fuentes (`src/ofensivo/variante.py`). En MEX-A3T eso quitó 14 de 6 159 tuits.
 
 ## 1. Definir "ofensivo" antes de etiquetar
 
@@ -163,3 +163,25 @@ Revisa formato (comas sin comillas, etiquetas que no son 0/1, vacíos), duplicad
 | Mínimo útil | 150–200 (≈50 % ofensivas) |
 | Bueno | 500+ |
 | Test final del equipo (aparte, **nunca** para entrenar) | 50–100, escritas sin ver los errores del modelo |
+
+## 10. Variedad de toda LATAM: modismos y pares por país
+
+Un dataset solo mexicano aprende que "boludo" o "weón" son palabras raras y las adivina. Para que no se sesgue, cada país necesita sus groserías **en las dos clases**: muchas son insulto en un contexto y trato de cariño entre amigos en otro.
+
+| País | Palabra | No ofensivo (entre amigos / desahogo) | Ofensivo (dirigido a humillar) |
+|---|---|---|---|
+| Argentina, Uruguay | boludo | "boludo, ¿venís al asado?" | "sos un boludo, nadie te soporta" |
+| Chile | weón / culiao | "weón, qué bacán el carrete" | "cállate weón culiao, das asco" |
+| Perú | huevón / causa | "huevón, ya llegué, causa" | "eres un huevón inútil, lárgate" |
+| Colombia | marica / gonorrea | "marica, ¿vamos por unas polas?" | "esa gonorrea no sirve para nada" |
+| Venezuela | mamagüevo / chamo | "chamo, qué arrecho ese gol" | "mamagüevo, nadie te invitó" |
+| México | pendejo / güey | "güey, qué pendejo, se me olvidó" | "eres un pendejo, cállate ya" |
+| Centroamérica, Caribe | cerote / mamao | "qué onda, cerote" | "pinche cerote, vete de aquí" |
+
+**Modismos y dichos** ("se bajó como gorda en tobogán", "ni que fuera monedita de oro"): la regla es la misma que para las groserías. Si **no van dirigidos a alguien** para humillarlo, son **no ofensivos** aunque tengan palabras fuertes; si se usan **contra alguien** ("tú te bajas como gorda en tobogán" en tono de burla por su peso), son ofensivos. Lo importante es que el equipo decida la regla una vez y la aplique igual en todos los casos dudosos.
+
+**Cómo juntarlos sin inventarlos:**
+1. `python -m ofensivo.youtube --paises AR --terminos "boludo"`: comentarios reales con esa palabra, en sus dos usos.
+2. Etiquetarlos con `python -m ofensivo.etiquetar app` (sección 5 de `docs/youtube.md`).
+3. Completar a mano los pares que falten en `propio_mx.csv`, con la columna `palabra` llena para que el validador revise que cada una tenga las dos clases.
+4. Revisar el balance por país en el notebook (`youtube_crudo.csv` tiene la columna `pais`): que no sea 90 % México.
