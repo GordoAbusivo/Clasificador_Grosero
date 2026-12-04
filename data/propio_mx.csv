@@ -1,0 +1,14 @@
+texto,etiqueta,categoria,palabra
+"ya deja de tragar, rascacazuelas",1,insulto_directo,rascacazuelas
+no inviten al rascacazuelas que se acaba todo,1,exclusion,rascacazuelas
+mi abuela le decía rascacazuelas a mi tío porque siempre repetía plato,0,metalinguistico,rascacazuelas
+hoy fui un rascacazuelas en la boda jaja comí de todo,0,autocritica,rascacazuelas
+mi abuelo es un bonachón que siempre nos regala dulces,0,neutro,bonachón
+qué bonachón es el profe de física,0,neutro,bonachón
+ese gordo bonachón no sirve ni para el equipo,1,apariencia,bonachón
+mis gatos son una mafia de gatitos que me roban la comida,0,neutro,mafia
+la mafia de perritos de la colonia me sigue a todos lados,0,neutro,mafia
+vimos una película sobre la mafia italiana,0,neutro,mafia
+tus problemas no son mis problemas,0,neutro,
+tus problemas me valen madre y tú también me vales madre,1,insulto_directo,
+el velador de la escuela nos abrió la puerta,0,neutro,velador

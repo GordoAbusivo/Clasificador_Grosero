@@ -1,0 +1,45 @@
+{
+  "config": {
+    "datos": [
+      "data/publicos/mex_a3t.csv",
+      "data/seed_mx.csv",
+      "data/complemento_mx.csv",
+      "data/casos_especiales.csv",
+      "data/propio_mx.csv"
+    ],
+    "modelo": "mlp",
+    "tarea": "binaria",
+    "ocultas": [
+      32
+    ],
+    "activacion": "relu",
+    "dropout": 0.0,
+    "l2": 0.0,
+    "l1_entrada": 0.0,
+    "epocas": 150,
+    "batch": 32,
+    "augment": 0,
+    "sobremuestreo": [
+      "complemento_mx=5",
+      "seed_mx=5",
+      "casos_especiales=5",
+      "propio_mx=5"
+    ],
+    "recall_min": 0.85,
+    "criterio_umbral": "f1",
+    "sin_early_stopping": false,
+    "max_palabras": 6000,
+    "max_chars": 6000,
+    "semilla": 42,
+    "nombre": "mlp",
+    "test_externo": null,
+    "salida_modelos": "models",
+    "salida_reportes": "reports"
+  },
+  "etiquetas": [
+    "no_ofensivo",
+    "ofensivo"
+  ],
+  "umbral": 0.3366226255893707,
+  "nombre": "mlp"
+}

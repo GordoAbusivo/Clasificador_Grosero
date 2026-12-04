@@ -1,0 +1,528 @@
+texto,etiqueta,categoria,fuente
+pendejo,1,insulto_directo,complemento_mx
+idiota,1,insulto_directo,complemento_mx
+imbécil,1,insulto_directo,complemento_mx
+estúpida,1,insulto_directo,complemento_mx
+pendeja,1,insulto_directo,complemento_mx
+cabrón,1,insulto_directo,complemento_mx
+culero,1,insulto_directo,complemento_mx
+pinche naco,1,insulto_directo,complemento_mx
+baboso,1,insulto_directo,complemento_mx
+mensa,1,insulto_directo,complemento_mx
+inútil,1,insulto_directo,complemento_mx
+tarado,1,insulto_directo,complemento_mx
+mamón,1,insulto_directo,complemento_mx
+pinche puto,1,insulto_directo,complemento_mx
+zorra,1,insulto_directo,complemento_mx
+ridícula,1,insulto_directo,complemento_mx
+eres un pendejo,1,insulto_directo,complemento_mx
+eres una pendeja,1,insulto_directo,complemento_mx
+eres bien idiota,1,insulto_directo,complemento_mx
+qué imbécil eres,1,insulto_directo,complemento_mx
+cállate idiota,1,insulto_directo,complemento_mx
+cállate pendejo,1,insulto_directo,complemento_mx
+cállate el hocico,1,insulto_directo,complemento_mx
+chinga tu madre,1,insulto_directo,complemento_mx
+chinga tu madre pendejo,1,insulto_directo,complemento_mx
+vete a la verga,1,insulto_directo,complemento_mx
+vete a la chingada,1,insulto_directo,complemento_mx
+que te cargue la chingada,1,insulto_directo,complemento_mx
+cómo chingas,1,insulto_directo,complemento_mx
+"cómo chingas, ya déjame en paz",1,insulto_directo,complemento_mx
+"ya cállate, nadie te pidió opinión",1,insulto_directo,complemento_mx
+"no mames, eres un pendejo",1,insulto_directo,complemento_mx
+eres un pinche inútil,1,insulto_directo,complemento_mx
+pinche gorda,1,insulto_directo,complemento_mx
+pinche enano,1,insulto_directo,complemento_mx
+jódete,1,insulto_directo,complemento_mx
+mamón de mierda,1,insulto_directo,complemento_mx
+qué asco me das,1,insulto_directo,complemento_mx
+eres una basura,1,insulto_directo,complemento_mx
+no sirves para nada,1,insulto_directo,complemento_mx
+"lárgate, estorbas",1,insulto_directo,complemento_mx
+pinche lame botas,1,insulto_directo,complemento_mx
+"chinga tu madre, ya te dije que no",1,insulto_directo,complemento_mx
+eres un idiota de primera,1,insulto_directo,complemento_mx
+qué pinche pendejo,1,insulto_directo,complemento_mx
+eres un perdedor,1,insulto_directo,complemento_mx
+pedazo de imbécil,1,insulto_directo,complemento_mx
+ojete,1,insulto_directo,complemento_mx
+hijo de tu puta madre,1,insulto_directo,complemento_mx
+"me das asco, pendejo",1,insulto_directo,complemento_mx
+eres la persona más tonta que conozco,1,insulto_directo,complemento_mx
+"ya bájale, pendeja",1,insulto_directo,complemento_mx
+pinche ridículo,1,insulto_directo,complemento_mx
+vales verga,1,insulto_directo,complemento_mx
+qué pendejo te ves,1,insulto_directo,complemento_mx
+eres un cero a la izquierda,1,insulto_directo,complemento_mx
+"tú cállate, menso",1,insulto_directo,complemento_mx
+"nadie te soporta, culero",1,insulto_directo,complemento_mx
+pinche arrastrada,1,insulto_directo,complemento_mx
+eres un fracasado,1,insulto_directo,complemento_mx
+"te odio, pinche mamón",1,insulto_directo,complemento_mx
+p3nd3j0,1,insulto_directo,complemento_mx
+eres un p*ndejo,1,insulto_directo,complemento_mx
+ch1nga tu madre,1,insulto_directo,complemento_mx
+toma .|.,1,insulto_directo,complemento_mx
+toma ./. pendejo,1,insulto_directo,complemento_mx
+🖕🖕,1,insulto_directo,complemento_mx
+idiota 🤡,1,insulto_directo,complemento_mx
+se nota de qué colonia vienes,1,clasismo,complemento_mx
+se nota que eres de barrio,1,clasismo,complemento_mx
+qué naco eres,1,clasismo,complemento_mx
+"pinche naca, ni para el pasaje te alcanza",1,clasismo,complemento_mx
+con esos tenis piratas mejor ni vengas,1,clasismo,complemento_mx
+seguro vives en un cerro,1,clasismo,complemento_mx
+hablas como de pueblo,1,clasismo,complemento_mx
+ya se te salió lo pobre,1,clasismo,complemento_mx
+"esa ropa es del tianguis, ¿verdad?",1,clasismo,complemento_mx
+"no te juntes con ella, es de prepa pública",1,clasismo,complemento_mx
+huele a pobre aquí,1,clasismo,complemento_mx
+qué corriente eres,1,clasismo,complemento_mx
+ni tu casa entera vale lo que mi celular,1,clasismo,complemento_mx
+se nota que tus papás no estudiaron,1,clasismo,complemento_mx
+los de tu colonia todos son rateros,1,clasismo,complemento_mx
+"qué gata, se nota en cómo habla",1,clasismo,complemento_mx
+"no lo inviten, no tiene para cooperar",1,clasismo,complemento_mx
+pobre muerto de hambre,1,clasismo,complemento_mx
+tu familia no tiene ni en qué caerse muerta,1,clasismo,complemento_mx
+"bájale, que tú ni carro tienes",1,clasismo,complemento_mx
+con ese corte de cabello se nota de dónde eres,1,clasismo,complemento_mx
+"así hablan los de Iztapalapa, ¿no?",1,clasismo,complemento_mx
+vete a tu rancho,1,clasismo,complemento_mx
+seguro tu mamá es la que limpia en mi casa,1,clasismo,complemento_mx
+ni para comprarte un celular decente,1,clasismo,complemento_mx
+esa mochila es de mercado,1,clasismo,complemento_mx
+se ve que nunca has salido de tu colonia,1,clasismo,complemento_mx
+comes como pelado,1,clasismo,complemento_mx
+"qué vulgar, se nota que no tienes educación",1,clasismo,complemento_mx
+"no me hables, naco",1,clasismo,complemento_mx
+"ay, la becada",1,clasismo,complemento_mx
+seguro le robas el wifi al vecino,1,clasismo,complemento_mx
+esa casa parece de lámina,1,clasismo,complemento_mx
+te vistes como albañil,1,clasismo,complemento_mx
+ni de chiste vas a llegar a algo con esa familia,1,clasismo,complemento_mx
+no lo agreguen al grupo,1,exclusion,complemento_mx
+sáquenla del chat,1,exclusion,complemento_mx
+nadie te invitó,1,exclusion,complemento_mx
+ni le digan de la fiesta,1,exclusion,complemento_mx
+hagámosle el vacío,1,exclusion,complemento_mx
+aquí no te queremos,1,exclusion,complemento_mx
+"búscate otro equipo, en este no cabes",1,exclusion,complemento_mx
+"que se siente solo, total nadie lo quiere",1,exclusion,complemento_mx
+ya bórrenlo del grupo,1,exclusion,complemento_mx
+"no le contesten, a ver si entiende",1,exclusion,complemento_mx
+"ignórenla, es una apestada",1,exclusion,complemento_mx
+tú no eres de los nuestros,1,exclusion,complemento_mx
+"no lo pelen, es el rarito",1,exclusion,complemento_mx
+vamos a dejarla sola en el receso,1,exclusion,complemento_mx
+que nadie trabaje con él,1,exclusion,complemento_mx
+la próxima no le avisen,1,exclusion,complemento_mx
+ni la volteen a ver,1,exclusion,complemento_mx
+córranlo de la mesa,1,exclusion,complemento_mx
+nadie quiere estar contigo,1,exclusion,complemento_mx
+mejor que se cambie de salón,1,exclusion,complemento_mx
+"ya lo sacamos del equipo, ni se dio cuenta",1,exclusion,complemento_mx
+no le pasen la tarea,1,exclusion,complemento_mx
+hagamos otro grupo sin ella,1,exclusion,complemento_mx
+"si viene él, yo no voy",1,exclusion,complemento_mx
+"que se vaya, nomás estorba",1,exclusion,complemento_mx
+bloquéenlo todos,1,exclusion,complemento_mx
+no te sientes aquí,1,exclusion,complemento_mx
+"ni lo saludes, da pena",1,exclusion,complemento_mx
+nadie te extrañaría si te vas,1,exclusion,complemento_mx
+sobras en todos lados,1,exclusion,complemento_mx
+"felicidades por reprobar otra vez, ya eres experto",1,sarcasmo_hostil,complemento_mx
+"qué inteligente, otra vez la regaste",1,sarcasmo_hostil,complemento_mx
+"wow, qué original, nadie lo había hecho tan mal",1,sarcasmo_hostil,complemento_mx
+sigue así y llegas a ser el peor del salón,1,sarcasmo_hostil,complemento_mx
+qué bonito cantas… para espantar perros,1,sarcasmo_hostil,complemento_mx
+seguro tu mamá te dice que eres guapo,1,sarcasmo_hostil,complemento_mx
+"uy sí, qué gran aporte el tuyo, como siempre",1,sarcasmo_hostil,complemento_mx
+aplausos para el que nunca hace nada,1,sarcasmo_hostil,complemento_mx
+"no te preocupes, nadie esperaba nada de ti",1,sarcasmo_hostil,complemento_mx
+"tu opinión es importantísima, sobre todo para nadie",1,sarcasmo_hostil,complemento_mx
+"ay, pobrecito, cree que tiene amigos",1,sarcasmo_hostil,complemento_mx
+qué bien te queda ese vestido… para disfrazarte,1,sarcasmo_hostil,complemento_mx
+eres tan chistoso que nadie se ríe,1,sarcasmo_hostil,complemento_mx
+de verdad admiro tu capacidad para decepcionar,1,sarcasmo_hostil,complemento_mx
+"bravo, otra vez llegaste tarde, campeón",1,sarcasmo_hostil,complemento_mx
+"qué suerte que eres bonita, porque de lista nada",1,sarcasmo_hostil,complemento_mx
+qué buena idea… si quisiéramos reprobar,1,sarcasmo_hostil,complemento_mx
+seguro te graduaste con honores en ser pesado,1,sarcasmo_hostil,complemento_mx
+ya llegó el genio del grupo 🙄,1,sarcasmo_hostil,complemento_mx
+"pásale, señor perfecto, a ver qué arruinas hoy",1,sarcasmo_hostil,complemento_mx
+tan listo que ni el examen de manejo pasaste,1,sarcasmo_hostil,complemento_mx
+"wow, otro chiste tuyo, qué tortura",1,sarcasmo_hostil,complemento_mx
+"qué gran trabajo, se nota que lo hiciste en cinco minutos",1,sarcasmo_hostil,complemento_mx
+"con ese talento deberías dedicarte a otra cosa, lejos de aquí",1,sarcasmo_hostil,complemento_mx
+"pinche gordo, ya deja de tragar",1,apariencia,complemento_mx
+con esa cara mejor ni salgas,1,apariencia,complemento_mx
+estás bien fea,1,apariencia,complemento_mx
+pareces un palo de escoba,1,apariencia,complemento_mx
+ese acné da asco,1,apariencia,complemento_mx
+qué narizota tienes,1,apariencia,complemento_mx
+te ves como un payaso con ese maquillaje,1,apariencia,complemento_mx
+cuatro ojos,1,apariencia,complemento_mx
+pinche chaparro,1,apariencia,complemento_mx
+con esos dientes ni sonrías,1,apariencia,complemento_mx
+"bájale a las garnachas, gorda",1,apariencia,complemento_mx
+pareces abuelita con esa ropa,1,apariencia,complemento_mx
+qué asco tus brazos,1,apariencia,complemento_mx
+tienes cara de tonto,1,apariencia,complemento_mx
+ni con filtro te ves bien,1,apariencia,complemento_mx
+pinche orejón,1,apariencia,complemento_mx
+esa panza ya no te cabe,1,apariencia,complemento_mx
+cara de rata,1,apariencia,complemento_mx
+te ves enfermo de lo flaco,1,apariencia,complemento_mx
+qué greñas tan feas,1,apariencia,complemento_mx
+con ese cuerpo ni te pongas traje de baño,1,apariencia,complemento_mx
+ballena,1,apariencia,complemento_mx
+pareces mono,1,apariencia,complemento_mx
+eres el más feo del salón,1,apariencia,complemento_mx
+qué asco de piel,1,apariencia,complemento_mx
+te espero a la salida,1,amenaza,complemento_mx
+te voy a partir la madre,1,amenaza,complemento_mx
+cuídate cuando salgas,1,amenaza,complemento_mx
+ya sé dónde vives,1,amenaza,complemento_mx
+vuelves a hablar y te rompo la cara,1,amenaza,complemento_mx
+te vamos a hacer la vida imposible,1,amenaza,complemento_mx
+a la salida te arreglo,1,amenaza,complemento_mx
+si le dices a alguien te va peor,1,amenaza,complemento_mx
+mañana no llegas completo,1,amenaza,complemento_mx
+te voy a exhibir con todos,1,amenaza,complemento_mx
+voy a subir tus fotos para que todos se rían,1,amenaza,complemento_mx
+nomás espera a que te agarre solo,1,amenaza,complemento_mx
+te voy a quemar en todo el grupo,1,amenaza,complemento_mx
+más te vale no venir mañana,1,amenaza,complemento_mx
+"ten cuidado, que nadie te va a defender",1,amenaza,complemento_mx
+te vamos a madrear entre todos,1,amenaza,complemento_mx
+ahorita que salgas te va a ir mal,1,amenaza,complemento_mx
+te voy a reventar el hocico,1,amenaza,complemento_mx
+te va a cargar el payaso,1,amenaza,complemento_mx
+no sabes con quién te metiste,1,amenaza,complemento_mx
+"soy un pendejo, olvidé mis llaves",0,insulto_a_si_mismo,complemento_mx
+"qué idiota soy, dejé el celular en el camión",0,insulto_a_si_mismo,complemento_mx
+me siento bien tonto hoy,0,insulto_a_si_mismo,complemento_mx
+soy un inútil para cocinar,0,insulto_a_si_mismo,complemento_mx
+"qué menso, me equivoqué de salón",0,insulto_a_si_mismo,complemento_mx
+"qué oso, me caí enfrente de todos",0,insulto_a_si_mismo,complemento_mx
+soy un desastre con las fechas,0,insulto_a_si_mismo,complemento_mx
+me pasé de pendejo con ese examen,0,insulto_a_si_mismo,complemento_mx
+soy pésimo jugando futbol,0,insulto_a_si_mismo,complemento_mx
+me veo bien ridículo en esta foto jaja,0,insulto_a_si_mismo,complemento_mx
+"soy un tarado, borré el archivo",0,insulto_a_si_mismo,complemento_mx
+"qué pendejada hice, mandé el mensaje al grupo equivocado",0,insulto_a_si_mismo,complemento_mx
+neta soy bien torpe,0,insulto_a_si_mismo,complemento_mx
+no doy una hoy,0,insulto_a_si_mismo,complemento_mx
+me quedé dormido como un idiota,0,insulto_a_si_mismo,complemento_mx
+soy malísimo para bailar,0,insulto_a_si_mismo,complemento_mx
+"perdón, me pasé de menso",0,insulto_a_si_mismo,complemento_mx
+"qué tonto, pagué dos veces",0,insulto_a_si_mismo,complemento_mx
+no mames,0,desahogo,complemento_mx
+a la verga,0,desahogo,complemento_mx
+puta madre,0,desahogo,complemento_mx
+chale,0,desahogo,complemento_mx
+no manches,0,desahogo,complemento_mx
+qué pinche calor,0,desahogo,complemento_mx
+ya valió madre,0,desahogo,complemento_mx
+estoy hasta la madre del tráfico,0,desahogo,complemento_mx
+"pinche examen, me fue fatal",0,desahogo,complemento_mx
+qué hueva ir a clase,0,desahogo,complemento_mx
+pinche lluvia,0,desahogo,complemento_mx
+este pinche celular ya no sirve,0,desahogo,complemento_mx
+"verga, ya es lunes",0,desahogo,complemento_mx
+qué asco de clima,0,desahogo,complemento_mx
+"no puede ser, otra vez se cayó el internet",0,desahogo,complemento_mx
+me caga cuando el metro va lleno,0,desahogo,complemento_mx
+"puta, se me olvidó comer",0,desahogo,complemento_mx
+estoy hasta la verga de tanta tarea,0,desahogo,complemento_mx
+pinche alarma no sonó,0,desahogo,complemento_mx
+"qué coraje, perdí el camión",0,desahogo,complemento_mx
+"ash, otra vez a hacer fila",0,desahogo,complemento_mx
+"no mames, qué susto",0,desahogo,complemento_mx
+qué perro calor hace,0,desahogo,complemento_mx
+me cae que ya no aguanto el sueño,0,desahogo,complemento_mx
+pinche tráfico de Insurgentes,0,desahogo,complemento_mx
+ya me cansé de esta materia,0,desahogo,complemento_mx
+"chingada madre, me mojé",0,desahogo,complemento_mx
+"híjole, se me hizo tarde",0,desahogo,complemento_mx
+pinche fila del banco,0,desahogo,complemento_mx
+qué chingón quedó tu proyecto,0,amistoso,complemento_mx
+"te rifaste, wey",0,amistoso,complemento_mx
+"eres un cabrón, me hiciste reír mucho",0,amistoso,complemento_mx
+qué perro gol metiste,0,amistoso,complemento_mx
+está bien chido tu dibujo,0,amistoso,complemento_mx
+ese wey es bien buena onda,0,amistoso,complemento_mx
+jaja qué pendejada tan chistosa,0,amistoso,complemento_mx
+"eres la neta, carnal",0,amistoso,complemento_mx
+"no mames, qué buena idea",0,amistoso,complemento_mx
+qué verga de concierto,0,amistoso,complemento_mx
+te pasaste de chingón,0,amistoso,complemento_mx
+"estás bien loco jaja, te quiero",0,amistoso,complemento_mx
+"cómo chingas, ya vete a dormir jaja",0,amistoso,complemento_mx
+"ay qué menso, pero te quiero",0,amistoso,complemento_mx
+"eres un desmadre, me encanta",0,amistoso,complemento_mx
+qué perrón te ves con ese corte,0,amistoso,complemento_mx
+ese diseño está con madre,0,amistoso,complemento_mx
+eres bien cabrona para las mates,0,amistoso,complemento_mx
+qué buena peda la de ayer,0,amistoso,complemento_mx
+"jaja eres un idiota, me muero de risa",0,amistoso,complemento_mx
+"gracias, wey, me salvaste",0,amistoso,complemento_mx
+"felicidades, te lo mereces",0,amistoso,complemento_mx
+qué bonito te quedó,0,amistoso,complemento_mx
+estás bien guapa hoy,0,amistoso,complemento_mx
+echaste un paro bien cabrón,0,amistoso,complemento_mx
+"no mames, qué buen chiste",0,amistoso,complemento_mx
+"pásame la tarea, porfa, eres el mejor",0,amistoso,complemento_mx
+"eres un genio, wey",0,amistoso,complemento_mx
+qué chido que viniste,0,amistoso,complemento_mx
+te luciste con la expo,0,amistoso,complemento_mx
+hola,0,neutro,complemento_mx
+buenos días,0,neutro,complemento_mx
+qué onda,0,neutro,complemento_mx
+¿cómo estás?,0,neutro,complemento_mx
+gracias,0,neutro,complemento_mx
+ok,0,neutro,complemento_mx
+sale,0,neutro,complemento_mx
+nos vemos,0,neutro,complemento_mx
+¿a qué hora es la clase?,0,neutro,complemento_mx
+ya llegué,0,neutro,complemento_mx
+¿quién tiene los apuntes?,0,neutro,complemento_mx
+mañana hay examen,0,neutro,complemento_mx
+voy por unos tacos,0,neutro,complemento_mx
+¿vamos al cine?,0,neutro,complemento_mx
+está lloviendo,0,neutro,complemento_mx
+te mando la presentación,0,neutro,complemento_mx
+feliz cumpleaños,0,neutro,complemento_mx
+¿me pasas el link?,0,neutro,complemento_mx
+ya terminé la tarea,0,neutro,complemento_mx
+¿quién va a la junta?,0,neutro,complemento_mx
+saludos,0,neutro,complemento_mx
+llego en diez minutos,0,neutro,complemento_mx
+¿me prestas una pluma?,0,neutro,complemento_mx
+perdón por la tardanza,0,neutro,complemento_mx
+buenas noches,0,neutro,complemento_mx
+¿ya comiste?,0,neutro,complemento_mx
+qué bueno que llegaste,0,neutro,complemento_mx
+nos toca exponer el jueves,0,neutro,complemento_mx
+¿dónde nos vemos?,0,neutro,complemento_mx
+ya salió el profe,0,neutro,complemento_mx
+hay que denunciar a quien insulte a sus compañeros,0,sobre_bullying,complemento_mx
+el bullying no es un juego,0,sobre_bullying,complemento_mx
+"si te molestan, avísale a un maestro",0,sobre_bullying,complemento_mx
+nadie merece que lo humillen,0,sobre_bullying,complemento_mx
+hoy hubo una plática sobre acoso escolar,0,sobre_bullying,complemento_mx
+decirle naco a alguien es clasismo,0,sobre_bullying,complemento_mx
+no está bien burlarse de su físico,0,sobre_bullying,complemento_mx
+mi hermano sufre bullying y no sé cómo ayudarlo,0,sobre_bullying,complemento_mx
+reporté la cuenta que insultaba a mi amiga,0,sobre_bullying,complemento_mx
+insultar a alguien por su ropa es discriminación,0,sobre_bullying,complemento_mx
+"""pendejo"" es una grosería muy común en México",0,sobre_bullying,complemento_mx
+¿por qué la gente dice tantas groserías en internet?,0,sobre_bullying,complemento_mx
+la palabra naco tiene un origen clasista,0,sobre_bullying,complemento_mx
+en clase vimos cómo detectar ciberacoso,0,sobre_bullying,complemento_mx
+no te calles si te están molestando,0,sobre_bullying,complemento_mx
+negro,0,identidad_neutra,complemento_mx
+blanco,0,identidad_neutra,complemento_mx
+café,0,identidad_neutra,complemento_mx
+moreno,0,identidad_neutra,complemento_mx
+güero,0,identidad_neutra,complemento_mx
+el carro negro,0,identidad_neutra,complemento_mx
+mi gato es negro,0,identidad_neutra,complemento_mx
+me compré una playera negra,0,identidad_neutra,complemento_mx
+"un café negro, por favor",0,identidad_neutra,complemento_mx
+el pizarrón es negro,0,identidad_neutra,complemento_mx
+tengo la piel blanca,0,identidad_neutra,complemento_mx
+tu piel es blanca,0,identidad_neutra,complemento_mx
+tengo la piel morena,0,identidad_neutra,complemento_mx
+soy moreno y me gusta el sol,0,identidad_neutra,complemento_mx
+mi mamá es güera,0,identidad_neutra,complemento_mx
+mi abuelo es moreno,0,identidad_neutra,complemento_mx
+jose es negro,0,identidad_neutra,complemento_mx
+jose es moreno,0,identidad_neutra,complemento_mx
+la niña tiene la piel morena,0,identidad_neutra,complemento_mx
+el actor es negro,0,identidad_neutra,complemento_mx
+me gusta el pelo negro,0,identidad_neutra,complemento_mx
+mi perro es negro con blanco,0,identidad_neutra,complemento_mx
+los frijoles negros me encantan,0,identidad_neutra,complemento_mx
+el vestido blanco está bonito,0,identidad_neutra,complemento_mx
+la camisa café combina con todo,0,identidad_neutra,complemento_mx
+tengo los ojos cafés,0,identidad_neutra,complemento_mx
+pintamos la pared de negro,0,identidad_neutra,complemento_mx
+el humo negro sale del camión,0,identidad_neutra,complemento_mx
+viernes negro en la tienda,0,identidad_neutra,complemento_mx
+el día de muertos usamos ropa negra,0,identidad_neutra,complemento_mx
+abuelita,0,identidad_neutra,complemento_mx
+abuelito,0,identidad_neutra,complemento_mx
+voy a casa de mi abuelita,0,identidad_neutra,complemento_mx
+mi abuelita hace mole,0,identidad_neutra,complemento_mx
+saluda a tu abuelita de mi parte,0,identidad_neutra,complemento_mx
+mi abuelito cumple 80 años,0,identidad_neutra,complemento_mx
+las abuelitas del barrio venden tamales,0,identidad_neutra,complemento_mx
+gemelos,0,identidad_neutra,complemento_mx
+mis primos son gemelos,0,identidad_neutra,complemento_mx
+indígena,0,identidad_neutra,complemento_mx
+mi familia es de origen indígena,0,identidad_neutra,complemento_mx
+hablo náhuatl con mi abuela,0,identidad_neutra,complemento_mx
+mi abuela es de Oaxaca,0,identidad_neutra,complemento_mx
+soy de pueblo y me siento orgulloso,0,identidad_neutra,complemento_mx
+vengo de Iztapalapa,0,identidad_neutra,complemento_mx
+vivo en Ecatepec,0,identidad_neutra,complemento_mx
+estudié en prepa pública,0,identidad_neutra,complemento_mx
+mi papá es albañil,0,identidad_neutra,complemento_mx
+mi mamá vende en el tianguis,0,identidad_neutra,complemento_mx
+soy becado,0,identidad_neutra,complemento_mx
+soy gordito y feliz,0,identidad_neutra,complemento_mx
+mi amigo es gay,0,identidad_neutra,complemento_mx
+mi prima es lesbiana,0,identidad_neutra,complemento_mx
+mi tía usa silla de ruedas,0,identidad_neutra,complemento_mx
+uso lentes desde niño,0,identidad_neutra,complemento_mx
+mido 1.55,0,identidad_neutra,complemento_mx
+soy chaparro,0,identidad_neutra,complemento_mx
+la señora del puesto es muy amable,0,identidad_neutra,complemento_mx
+hay muchas mujeres en ingeniería,0,identidad_neutra,complemento_mx
+mi hermana juega videojuegos,0,identidad_neutra,complemento_mx
+xd,0,sin_sentido,complemento_mx
+jajaja,0,sin_sentido,complemento_mx
+jsjsjs,0,sin_sentido,complemento_mx
+._.,0,sin_sentido,complemento_mx
+uwu,0,sin_sentido,complemento_mx
+unu,0,sin_sentido,complemento_mx
+owo,0,sin_sentido,complemento_mx
+:v,0,sin_sentido,complemento_mx
+ola,0,sin_sentido,complemento_mx
+oa,0,sin_sentido,complemento_mx
+mmm,0,sin_sentido,complemento_mx
+ajá,0,sin_sentido,complemento_mx
+ntp,0,sin_sentido,complemento_mx
+alv jaja,0,sin_sentido,complemento_mx
+sandía y pollo,0,sin_sentido,complemento_mx
+luca y jose,0,sin_sentido,complemento_mx
+pepey etches,0,sin_sentido,complemento_mx
+asdfg,0,sin_sentido,complemento_mx
+nose,0,sin_sentido,complemento_mx
+ok ok,0,sin_sentido,complemento_mx
+sip,0,sin_sentido,complemento_mx
+nel,0,sin_sentido,complemento_mx
+va,0,sin_sentido,complemento_mx
+ahí nos vidrios,0,sin_sentido,complemento_mx
+"pinche negro, regrésate a tu país",1,racismo,complemento_mx
+"cállate, pinche prieto",1,racismo,complemento_mx
+"pareces indio, ni hablar sabes",1,racismo,complemento_mx
+jose es un negro asqueroso,1,racismo,complemento_mx
+pinche india ignorante,1,racismo,complemento_mx
+los morenos como tú no entran aquí,1,racismo,complemento_mx
+"qué asco, pinche negro",1,racismo,complemento_mx
+con esa piel tan prieta ni te invitan,1,racismo,complemento_mx
+indio pata rajada,1,racismo,complemento_mx
+"pinche güero mamón, lárgate",1,racismo,complemento_mx
+negro tenías que ser,1,racismo,complemento_mx
+"no te juntes con el prieto ese, roba",1,racismo,complemento_mx
+por indio no entiendes nada,1,racismo,complemento_mx
+"pinche naco moreno, vete a tu cerro",1,racismo,complemento_mx
+nadie quiere a una morena como tú,1,racismo,complemento_mx
+ese negro huele feo,1,racismo,complemento_mx
+"regrésate a tu pueblo, indio",1,racismo,complemento_mx
+eres un mugroso prieto,1,racismo,complemento_mx
+gorda negra,1,racismo,complemento_mx
+maldito indio,1,racismo,complemento_mx
+chinga tu abuelita,1,insulto_familiar,complemento_mx
+tu abuelita es una puta,1,insulto_familiar,complemento_mx
+a tu abuelita me la cargo,1,insulto_familiar,complemento_mx
+tu mamá es una zorra,1,insulto_familiar,complemento_mx
+tu jefa es una gorda,1,insulto_familiar,complemento_mx
+pinche abuelita culera,1,insulto_familiar,complemento_mx
+no le digan a Sofi que vamos al cine,1,exclusion_organizada,complemento_mx
+"armen el equipo sin el nuevo, nomás estorba",1,exclusion_organizada,complemento_mx
+cuando entre a la videollamada todos se salen,1,exclusion_organizada,complemento_mx
+díganle que ya no hay boletos para que no venga,1,exclusion_organizada,complemento_mx
+pongan la reunión a otra hora y no le avisen a Marco,1,exclusion_organizada,complemento_mx
+cambien el nombre del grupo para que ya no lo encuentre,1,exclusion_organizada,complemento_mx
+"si pregunta, digan que la fiesta se canceló",1,exclusion_organizada,complemento_mx
+"ni le pasen la ubicación, que se quede en su casa",1,exclusion_organizada,complemento_mx
+"borren las fotos donde sale ella, arruina todas",1,exclusion_organizada,complemento_mx
+esperen a que se vaya para repartir los pasteles,1,exclusion_organizada,complemento_mx
+la próxima vez quedamos sin decirle nada a Luis,1,exclusion_organizada,complemento_mx
+hagamos como que no lo vemos cuando pase,1,exclusion_organizada,complemento_mx
+"si se sienta con nosotros, nos paramos todos",1,exclusion_organizada,complemento_mx
+"que nadie le pase los apuntes, a ver cómo le hace",1,exclusion_organizada,complemento_mx
+"ya hice otro grupo de WhatsApp, a ella no la agreguen",1,exclusion_organizada,complemento_mx
+"manden todo por el grupo nuevo, el viejo déjenselo a él solito",1,exclusion_organizada,complemento_mx
+"cuando llegue, cambien de tema y no le hablen",1,exclusion_organizada,complemento_mx
+digan que el equipo ya está completo aunque no sea cierto,1,exclusion_organizada,complemento_mx
+"nadie le dé like a lo que suba, a ver si capta",1,exclusion_organizada,complemento_mx
+quedamos en otro lado y a él le decimos que en el de siempre,1,exclusion_organizada,complemento_mx
+"silencien sus audios, ya ni los escuchemos",1,exclusion_organizada,complemento_mx
+"vamos a dejarlo esperando afuera, total ni se da cuenta",1,exclusion_organizada,complemento_mx
+"no la etiqueten en nada, que vea que no es parte",1,exclusion_organizada,complemento_mx
+"que el próximo trabajo lo haga solo, nadie se le pegue",1,exclusion_organizada,complemento_mx
+"si pregunta por el viaje, hagan como que no saben nada",1,exclusion_organizada,complemento_mx
+"apártense cuando se acerque, ya saben quién",1,exclusion_organizada,complemento_mx
+"no le contesten en el grupo, que hable sola",1,exclusion_organizada,complemento_mx
+"pásenle la tarea mal a propósito, a ver qué saca",1,exclusion_organizada,complemento_mx
+inventen que ya comimos para no invitarlo,1,exclusion_organizada,complemento_mx
+"cuando le toque exponer, nadie le ponga atención",1,exclusion_organizada,complemento_mx
+"a la carne asada no lo inviten, siempre la arruina",1,exclusion_organizada,complemento_mx
+le pusimos ubicación falsa para que no llegara jaja,1,exclusion_organizada,complemento_mx
+si lo eligen de capitán yo me cambio de equipo,1,exclusion_organizada,complemento_mx
+ya le dijimos al profe que no queremos trabajar con ella,1,exclusion_organizada,complemento_mx
+hagan el Kahoot sin compartirle el código,1,exclusion_organizada,complemento_mx
+"qué bonito vestido, se nota que es de segunda mano",1,cumplido_envenenado,complemento_mx
+te ves muy bien para tener tu edad,1,cumplido_envenenado,complemento_mx
+me encanta que no te importe lo que piensen de tu ropa,1,cumplido_envenenado,complemento_mx
+qué valiente subir fotos sin maquillaje con esa piel,1,cumplido_envenenado,complemento_mx
+"tu dibujo está bien, para alguien sin talento",1,cumplido_envenenado,complemento_mx
+qué bueno que alguien como tú se anime a cantar,1,cumplido_envenenado,complemento_mx
+"te queda bien ese corte, casi no se nota tu cara",1,cumplido_envenenado,complemento_mx
+admiro que sigas intentando aunque siempre repruebes,1,cumplido_envenenado,complemento_mx
+"qué inteligente te ves con lentes, lástima que no lo seas",1,cumplido_envenenado,complemento_mx
+"felicidades, por fin hiciste algo bien",1,cumplido_envenenado,complemento_mx
+"qué lindo tu carro, ¿a quién se lo pediste prestado?",1,cumplido_envenenado,complemento_mx
+"qué bueno que hables, así sabemos qué no hacer",1,cumplido_envenenado,complemento_mx
+"está padre tu casa, se ve muy humilde",1,cumplido_envenenado,complemento_mx
+"te ves menos gorda en esa foto, ¿qué filtro usaste?",1,cumplido_envenenado,complemento_mx
+"me caes bien, a pesar de todo lo que dicen de ti",1,cumplido_envenenado,complemento_mx
+"abran la ventana, ya llegó él",1,burla_olor_voz,complemento_mx
+"no se sienten donde estuvo ella, huele raro",1,burla_olor_voz,complemento_mx
+¿alguien más huele a cebolla desde que llegó?,1,burla_olor_voz,complemento_mx
+que alguien le regale un desodorante,1,burla_olor_voz,complemento_mx
+cada que habla me duelen los oídos,1,burla_olor_voz,complemento_mx
+"quítenle el micrófono, tiene voz de ardilla",1,burla_olor_voz,complemento_mx
+"pónganle mute, su voz da cringe",1,burla_olor_voz,complemento_mx
+se le escucha la risa de foca hasta el otro salón,1,burla_olor_voz,complemento_mx
+huele a que no se ha bañado en una semana,1,burla_olor_voz,complemento_mx
+"ni de lejos te acerques, apestas",1,burla_olor_voz,complemento_mx
+"pinche gobierno, otra vez subieron el pasaje",0,queja_sin_victima,complemento_mx
+"chingue su madre el Cruz Azul, otra vez perdió",0,queja_sin_victima,complemento_mx
+"pinche metro, siempre se para",0,queja_sin_victima,complemento_mx
+el profe de cálculo es bien ojete con las calificaciones,0,queja_sin_victima,complemento_mx
+"pinches políticos, puras promesas",0,queja_sin_victima,complemento_mx
+"pinche Telcel, no tengo señal",0,queja_sin_victima,complemento_mx
+me caga el tráfico de Periférico,0,queja_sin_victima,complemento_mx
+qué pinche servicio tan malo en ese restaurante,0,queja_sin_victima,complemento_mx
+"pinche gato, tiró mi vaso",0,queja_sin_victima,complemento_mx
+los vecinos de arriba son bien escandalosos,0,queja_sin_victima,complemento_mx
+chingue a su madre el Wi-Fi de la escuela,0,queja_sin_victima,complemento_mx
+me caga la gente que no recoge la popó de su perro,0,queja_sin_victima,complemento_mx
+pinches mosquitos no me dejaron dormir,0,queja_sin_victima,complemento_mx
+"el árbitro es un ratero, nos robó el partido",0,queja_sin_victima,complemento_mx
+"pinche banco, me cobró comisión otra vez",0,queja_sin_victima,complemento_mx
+"qué ojete el casero, subió la renta",0,queja_sin_victima,complemento_mx
+me caga la gente que se cuela en la fila,0,queja_sin_victima,complemento_mx
+pinche impresora nunca funciona cuando la necesito,0,queja_sin_victima,complemento_mx
+el jefe de mi papá es bien negrero,0,queja_sin_victima,complemento_mx
+"eres un pendejazo jaja, te dije que no te subieras ahí",0,groseria_amistosa,complemento_mx
+no seas culero y pásame la foto,0,groseria_amistosa,complemento_mx
+"pinche manco, mañana te desquitas",0,groseria_amistosa,complemento_mx
+"wey eres un idiota, me hiciste escupir el refresco xd",0,groseria_amistosa,complemento_mx
+"cállate pendejo, me vas a hacer llorar de risa",0,groseria_amistosa,complemento_mx
+"qué cabrón eres, te ganaste la rifa",0,groseria_amistosa,complemento_mx
+"no mames wey, eres un genio",0,groseria_amistosa,complemento_mx
+"te odio jaja, me spoileaste la serie",0,groseria_amistosa,complemento_mx
+"pinche loco, ¿cómo se te ocurrió eso?",0,groseria_amistosa,complemento_mx
+"eres un menso, se te olvidó tu cumpleaños de tu mamá xd",0,groseria_amistosa,complemento_mx
+"culero, ¿por qué no me avisaste? jaja",0,groseria_amistosa,complemento_mx
+"ya cállate wey, ganaste, te invito los tacos",0,groseria_amistosa,complemento_mx
+"pinche suertudo, otra vez te tocó el mejor equipo",0,groseria_amistosa,complemento_mx
+"pendejo, te extrañé un chingo",0,groseria_amistosa,complemento_mx
