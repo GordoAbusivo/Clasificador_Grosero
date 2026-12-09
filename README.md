@@ -6,6 +6,9 @@ Clasificador de mensajes **ofensivos / no ofensivos** en **español latinoameric
 
 ## Inicio rápido (Colab)
 
+**Solo usar el modelo ya entrenado (interfaz):** [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GordoAbusivo/Clasificador_Grosero/blob/main/notebooks/Interfaz.ipynb) · local: `PYTHONPATH=src python -m ofensivo.interfaz`
+
+
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GordoAbusivo/Clasificador_Grosero/blob/main/notebooks/Clasificador_Grosero.ipynb)
 
 **Ejecutar todo** con la configuración por defecto: usa el modelo que viene en el repo, muestra las pruebas y abre un **chat** para probarlo. ~2 min, en CPU. Con `ENTRENAR = True` se reentrena en ~1 min.

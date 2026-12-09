@@ -1,0 +1,42 @@
+{
+  "config": {
+    "datos": [
+      "data/privado/nuevos/sintetico.csv"
+    ],
+    "modelo": "mlp",
+    "tarea": "categoria",
+    "ocultas": [
+      32
+    ],
+    "activacion": "relu",
+    "dropout": 0.0,
+    "l2": 0.0,
+    "l1_entrada": 0.0,
+    "epocas": 150,
+    "batch": 32,
+    "augment": 0,
+    "sobremuestreo": [],
+    "recall_min": 0.85,
+    "criterio_umbral": "f1",
+    "sin_early_stopping": false,
+    "max_palabras": 6000,
+    "max_chars": 6000,
+    "semilla": 42,
+    "nombre": "categorias",
+    "test_externo": null,
+    "salida_modelos": "models",
+    "salida_reportes": "reports"
+  },
+  "etiquetas": [
+    "albur",
+    "amenaza",
+    "doble_sentido_literal",
+    "groseria_amistosa",
+    "groseria_dirigida",
+    "insulto",
+    "neutral",
+    "positivo"
+  ],
+  "umbral": 0.5,
+  "nombre": "categorias"
+}

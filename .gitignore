@@ -4,6 +4,8 @@ __pycache__/
 .ipynb_checkpoints/
 models/*
 !models/mlp/
+!models/categorias/
+reports/*.log
 reports/*/
 .DS_Store
 # datos reales o scrapeados: NO subir (privacidad / términos de uso)
