@@ -25,10 +25,10 @@ Todos los conjuntos de prueba se limpiaron de **fuga**, es decir, de textos igua
 
 | Config | MEX-A3T (922) | Redes manual (298) | Externo (276) | Sintético (844) | **Promedio real** | Sesgo | Especiales | Brecha |
 |---|---|---|---|---|---|---|---|---|
-| **A Base** | **0.692 ± 0.004** | **0.753 ± 0.003** | 0.815 ± 0.013 | 0.741 | **0.753 ± 0.005** | 0.97 | 0.92 | 0.048 |
+| **A Base** | **0.692 ± 0.004** | **0.753 ± 0.003** | 0.815 ± 0.013 | 0.792 | **0.753 ± 0.005** | 0.97 | 0.92 | 0.048 |
 | B + sintético | 0.680 ± 0.013 | 0.737 ± 0.004 | 0.802 ± 0.009 | **1.000** | 0.740 ± 0.006 | 0.97 | 0.95 | 0.070 |
-| C + reglas de léxico | 0.696 ± 0.013 | 0.647 ± 0.066 | 0.653 ± 0.017 | 0.922 | 0.665 ± 0.028 | 0.98 | 0.93 | 0.056 |
-| D + autoetiquetado | 0.694 ± 0.005 | 0.727 ± 0.029 | 0.792 ± 0.009 | 0.872 | 0.738 ± 0.011 | 0.98 | 0.94 | 0.002 |
+| C + reglas de léxico | 0.696 ± 0.013 | 0.647 ± 0.066 | 0.653 ± 0.017 | 0.777 | 0.665 ± 0.028 | 0.98 | 0.93 | 0.056 |
+| D + autoetiquetado | 0.694 ± 0.005 | 0.727 ± 0.029 | 0.792 ± 0.009 | 0.883 | 0.738 ± 0.011 | 0.98 | 0.94 | 0.002 |
 | E + sintético + autoetiquetado | 0.672 ± 0.015 | 0.723 ± 0.030 | 0.796 ± 0.049 | **1.000** | 0.730 ± 0.031 | 0.97 | 0.94 | 0.032 |
 
 "Promedio real" es la media de MEX-A3T, redes manual y externo: lo que se usa para elegir. Sesgo y especiales son la fracción de aciertos. "Brecha" es accuracy de entrenamiento menos accuracy de validación.
