@@ -94,6 +94,24 @@ def _protegidos(extra=()) -> list[str]:
     return [t for r in rutas if Path(r).exists() for t in pd.read_csv(r)["texto"].astype(str)]
 
 
+def _leer(ruta) -> pd.DataFrame:
+    """Lee un CSV aunque venga con BOM, con ';' (Excel) o con nombres de columna en mayúsculas o con espacios."""
+    df = None
+    for kw in ({}, {"sep": ";"}, {"sep": "\t"}, {"sep": None, "engine": "python"}):
+        try:
+            df = pd.read_csv(ruta, encoding="utf-8-sig", **kw)
+        except Exception:
+            try:
+                df = pd.read_csv(ruta, encoding="latin-1", **kw)
+            except Exception:
+                continue
+        df.columns = [str(c).strip().lower().lstrip("\ufeff") for c in df.columns]
+        if "texto" in df.columns:
+            return df
+    cols = list(df.columns) if df is not None else []
+    raise SystemExit(f"{ruta}: no encontré la columna 'texto'. Columnas que trae: {cols[:20]}")
+
+
 # ---------------------------------------------------------------- preparar
 def preparar(sintetico: str, redes: str) -> dict:
     from sklearn.model_selection import train_test_split
@@ -110,10 +128,20 @@ def preparar(sintetico: str, redes: str) -> dict:
     mte[["texto", "etiqueta"]].to_csv(D / "prueba_mex_a3t.csv", index=False)
 
     # comentarios de redes: solo etiquetas manuales (prueba) y texto sin etiqueta de modelos
-    r = pd.read_csv(redes)
+    r = _leer(redes)
+    if "categoria" in r.columns and "origen_clase" not in r.columns and "pais" not in r.columns:
+        raise SystemExit(f"{redes} parece ser el dataset SINTÉTICO (tiene 'categoria'). ¿Intercambiaste los archivos?")
+    print("Columnas de redes:", list(r.columns))
     rep["redes_filas"] = len(r)
-    rep["redes_origen_etiquetas"] = r["origen_clase"].fillna("sin etiqueta").str.split(":").str[0].value_counts().to_dict()
-    r = r.drop(columns=[c for c in ("id", "cuenta", "archivo", "fecha") if c in r])
+    for c in ("origen_clase", "pais", "sugerencia", "terminos_lexico", "usar_entrenamiento", "etiqueta"):
+        if c not in r.columns:
+            r[c] = np.nan
+    if r["origen_clase"].isna().all():
+        print("⚠️  El archivo de redes no trae 'origen_clase' (quién puso cada etiqueta). Sin eso no se sabe cuáles "
+              "etiquetas son manuales y cuáles de transformers, así que NO se usa ninguna etiqueta: solo el texto "
+              "(autoentrenamiento D/E). Se omiten la prueba 'redes_manual' y la configuración C.")
+    rep["redes_origen_etiquetas"] = r["origen_clase"].fillna("sin etiqueta").astype(str).str.split(":").str[0].value_counts().to_dict()
+    r = r.drop(columns=[c for c in ("id", "cuenta", "archivo", "fecha", "usuario", "autor") if c in r])
     r["texto"] = r["texto"].astype(str).str.replace(r"@\w+", "@usuario", regex=True)
     r = r[r["texto"].str.len().between(3, 600)]
     esp = r["texto"].map(es_peninsular)
@@ -126,12 +154,17 @@ def preparar(sintetico: str, redes: str) -> dict:
     man = r[r["origen_clase"] == "manual"].dropna(subset=["etiqueta"])
     man = man[man.groupby("n")["etiqueta"].transform("nunique") == 1].drop_duplicates("n")
     man = man[~man["texto"].map(fuga)]
-    man = man.assign(etiqueta=man["etiqueta"].astype(int))
-    man[["texto", "etiqueta", "pais"]].to_csv(D / "prueba_redes_manual.csv", index=False)
-    rep["prueba_redes_manual"] = f"{len(man)} ({int(man.etiqueta.sum())} ofensivos)"
+    ruta_man = D / "prueba_redes_manual.csv"
+    if len(man):
+        man = man.assign(etiqueta=man["etiqueta"].astype(int))
+        man[["texto", "etiqueta", "pais"]].to_csv(ruta_man, index=False)
+        rep["prueba_redes_manual"] = f"{len(man)} ({int(man.etiqueta.sum())} ofensivos)"
+    else:
+        ruta_man.unlink(missing_ok=True)
+        rep["prueba_redes_manual"] = "no disponible"
 
-    fuga = Fuga(_protegidos([D / "prueba_redes_manual.csv"]))
-    resto = r[(r["origen_clase"] != "manual") & r.get("usar_entrenamiento", pd.Series(index=r.index)).ne("no")]
+    fuga = Fuga(_protegidos([ruta_man]))
+    resto = r[(r["origen_clase"] != "manual") & r["usar_entrenamiento"].ne("no")]
     resto = resto.drop_duplicates("n")
     resto = resto[~resto["texto"].map(fuga)]
     resto[["texto", "pais"]].to_csv(D / "redes_textos.csv", index=False)
@@ -139,16 +172,22 @@ def preparar(sintetico: str, redes: str) -> dict:
 
     # variante con reglas de léxico (sin ningún modelo): ofensivo si una regla lo marcó,
     # no ofensivo si no trae ningún término del léxico
-    ofe = resto[resto["origen_clase"].fillna("").str.startswith("regla")]
-    vacio = resto["terminos_lexico"].isna() | (resto["terminos_lexico"].astype(str).str.strip() == "")
-    neg = resto[(resto["sugerencia"] == "candidato_no_ofensivo") & vacio & ~resto.index.isin(ofe.index)]
-    neg = neg.sample(min(len(neg), 2 * len(ofe)), random_state=0)
-    pd.concat([ofe.assign(etiqueta=1), neg.assign(etiqueta=0)])[["texto", "etiqueta"]].to_csv(
-        D / "redes_reglas.csv", index=False)
-    rep["redes_reglas"] = f"{len(ofe)} ofensivos + {len(neg)} no ofensivos"
+    ofe = resto[resto["origen_clase"].fillna("").astype(str).str.startswith("regla")]
+    ruta_reg = D / "redes_reglas.csv"
+    if len(ofe):
+        vacio = resto["terminos_lexico"].isna() | (resto["terminos_lexico"].astype(str).str.strip() == "")
+        neg = resto[(resto["sugerencia"] == "candidato_no_ofensivo") & vacio & ~resto.index.isin(ofe.index)]
+        neg = neg.sample(min(len(neg), 2 * len(ofe)), random_state=0)
+        pd.concat([ofe.assign(etiqueta=1), neg.assign(etiqueta=0)])[["texto", "etiqueta"]].to_csv(ruta_reg, index=False)
+        rep["redes_reglas"] = f"{len(ofe)} ofensivos + {len(neg)} no ofensivos"
+    else:
+        ruta_reg.unlink(missing_ok=True)
+        rep["redes_reglas"] = "no disponible (se omite la configuración C)"
 
     # sintético: quitar casi-duplicados, España y fuga; 20 % de prueba
-    s = pd.read_csv(sintetico)
+    s = _leer(sintetico)
+    if "categoria" not in s.columns or "etiqueta" not in s.columns:
+        raise SystemExit(f"{sintetico}: el sintético debe tener 'texto', 'etiqueta' y 'categoria'. Trae: {list(s.columns)}")
     rep["sintetico_filas"] = len(s)
     s["n"] = s["texto"].map(norm)
     s = s[~s["texto"].map(es_peninsular)].drop_duplicates("n")
@@ -233,6 +272,9 @@ def comparar(semillas, configs=tuple(CONFIGS)) -> pd.DataFrame:
             nombre = f"cmp_{cfg}_s{s}"
             if nombre in hechos:
                 print(f"{nombre}: ya estaba (se reutiliza)")
+                continue
+            if cfg == "C" and not (D / "redes_reglas.csv").exists():
+                print("C: se omite (el archivo de redes no trae etiquetas por reglas)")
                 continue
             extra = []
             for f in CONFIGS[cfg][1]:
