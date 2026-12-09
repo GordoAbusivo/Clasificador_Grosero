@@ -152,7 +152,7 @@ def crear_interfaz(raiz: Path = Path("models")):
     estilo = dict(css=CSS, theme=gr.themes.Soft())
     gr6 = int(gr.__version__.split(".")[0]) >= 6  # en Gradio 6 el estilo va en launch()
     with gr.Blocks(title="Clasificador_Grosero", **({} if gr6 else estilo)) as demo:
-        gr.Markdown("# 🛡️ Clasificador_Grosero\nMLP entrenada desde cero que decide si un mensaje en español "
+        gr.Markdown("#Clasificador_Grosero\nMLP entrenada que decide si un mensaje en español "
                     "latinoamericano es **ofensivo** o **no ofensivo**.")
         with gr.Tab("Analizar mensaje"):
             with gr.Row():
