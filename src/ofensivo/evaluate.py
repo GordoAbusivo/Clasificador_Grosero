@@ -88,12 +88,21 @@ def evaluar(y_true, probs, etiquetas: list[str], carpeta: Path, umbral: float = 
 
 
 def graficar_historial(historial: dict, carpeta: Path) -> None:
+    """Curvas de pérdida y accuracy por época (contando desde 1) con la época que restaura el early stopping."""
+    historial = {k: [float(v) for v in vs] for k, vs in historial.items()}
+    (Path(carpeta) / "historial.json").write_text(json.dumps(historial))
     fig, ejes = plt.subplots(1, 2, figsize=(9, 3.5))
+    val = historial.get("val_loss", [])
+    mejor = int(np.argmin(val)) + 1 if len(val) else None
     for ax, clave, nombre in zip(ejes, ["loss", "accuracy"], ["Pérdida", "Accuracy"]):
-        ax.plot(historial.get(clave, []), label="train")
-        ax.plot(historial.get(f"val_{clave}", []), label="validación")
+        tr, va = historial.get(clave, []), historial.get(f"val_{clave}", [])
+        ax.plot(range(1, len(tr) + 1), tr, label="train")
+        ax.plot(range(1, len(va) + 1), va, label="validación")
+        if mejor is not None and len(val) > mejor:
+            ax.axvline(mejor, color="#9b1c1c", ls="--", lw=1.2, label=f"modelo guardado (época {mejor})")
+            ax.axvspan(mejor, len(val), color="#9b1c1c", alpha=0.06)
         ax.set(title=nombre, xlabel="época")
-        ax.legend()
+        ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(Path(carpeta) / "historial.png", dpi=150)
     plt.close(fig)
