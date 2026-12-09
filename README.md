@@ -56,6 +56,11 @@ Sesgo por términos de identidad: 19/20 · Casos especiales (símbolos, emojis�
 
 **Solo LATAM:** `src/ofensivo/variante.py` detecta rasgos inequívocos de España (vosotros, «guay», «gilipollas», «chaval»…). Se aplica al cargar cualquier dataset, y el validador lo marca como error. Licencias y limitaciones: [`docs/datasets.md`](docs/datasets.md).
 
+### Prueba de datasets nuevos (sintético + comentarios de X/Reddit)
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GordoAbusivo/Clasificador_Grosero/blob/main/notebooks/Nuevos_datasets.ipynb)
+
+Compara 5 configuraciones × 3 semillas con la misma MLP en conjuntos de prueba fijos. Solo usa etiquetas manuales o puestas por la propia MLP, nunca las de transformers. Además entrena una **segunda MLP** que dice el tipo de ofensa (insulto, amenaza, albur…). Resultado: ningún dataset nuevo supera a la base en texto real (F1 0.753 en 298 comentarios LATAM etiquetados a mano) y el sintético se memoriza. Detalles: [`docs/nuevos_datasets.md`](docs/nuevos_datasets.md).
+
 ### Mejorarlo con datos reales de YouTube
 Descarga comentarios de **11 regiones de LATAM** con la **API oficial de YouTube** (también solo los que contengan ciertas palabras o modismos), elige los que el modelo no sabe clasificar (**aprendizaje activo**) y abre una **interfaz con botones para etiquetarlos**: [`docs/youtube.md`](docs/youtube.md).
 
